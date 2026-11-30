@@ -22,6 +22,16 @@ export function ProjectPreview({ project, large = false }: { project: Project; l
       </div>
 
       {/* page */}
+      {project.image ? (
+        <div className={`relative overflow-hidden ${large ? 'aspect-[16/10]' : 'aspect-[16/11]'}`}>
+          <img
+            src={project.image}
+            alt={`Capture d'écran de ${project.name}`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        </div>
+      ) : (
       <div
         className={`relative overflow-hidden transition-transform duration-700 group-hover:scale-[1.03] ${large ? 'aspect-[16/10]' : 'aspect-[16/11]'}`}
         style={{ background: bg, color: fg }}
@@ -68,6 +78,7 @@ export function ProjectPreview({ project, large = false }: { project: Project; l
           </div>
         </div>
       </div>
+      )}
     </div>
   )
 }

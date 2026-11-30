@@ -71,10 +71,25 @@ export type Project = {
   repo?: string
   // visual identity of the generated preview
   theme: { bg: string; fg: string; accent: string; font: 'serif' | 'sans' | 'mono' }
+  // real screenshot (under /public); replaces the generated preview when set
+  image?: string
   featured?: boolean
 }
 
 export const projects: Project[] = [
+  {
+    name: 'WebPulse Restaurant Suite',
+    kind: 'SaaS multi-tenant pour restaurants',
+    place: 'Maroc',
+    description:
+      'Plateforme SaaS : chaque restaurant obtient son site sur son sous-domaine (FR / AR / EN), un menu digital avec QR codes, la commande en ligne et un tableau de bord avec caisse et suivi des commandes en temps réel. Next.js 16, Express 5, Prisma, PostgreSQL.',
+    features: ['Multi-tenant', 'Menu & QR codes', 'Commandes en ligne', 'Caisse', 'FR / AR / EN'],
+    url: 'https://github.com/khyassine2/restaurant.back',
+    repo: 'khyassine2/restaurant.back',
+    theme: { bg: '#18202b', fg: '#f4f6f8', accent: '#14a38b', font: 'sans' },
+    image: '/projects/restaurant/23-dashboard-pos.jpg',
+    featured: true,
+  },
   {
     name: 'Palais du Bonheur',
     kind: 'Mode homme & trousseau de mariage',
