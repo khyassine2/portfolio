@@ -19,7 +19,27 @@ const config: Config = {
           'to': { boxShadow: '0 0 30px rgba(59, 130, 246, 0.8)' },
         }
       },
+      fontFamily: {
+        sans: ['var(--font-geist-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'monospace'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
+      },
       colors: {
+        ink: {
+          950: '#09090a',
+          900: '#0f0f11',
+          850: '#141417',
+          800: '#1b1b1f',
+          700: '#26262b',
+          600: '#3a3a41',
+          400: '#8a8a94',
+          300: '#b4b4bc',
+          100: '#ececef',
+        },
+        lime: {
+          DEFAULT: '#c6f36b',
+          soft: '#c6f36b1a',
+        },
         primary: {
           50: '#eff6ff',
           100: '#dbeafe',

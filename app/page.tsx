@@ -1,531 +1,247 @@
-'use client'
+import { ArrowUpRight, Github, Linkedin, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Nav } from '@/components/portfolio/nav'
+import { Preloader } from '@/components/portfolio/intro'
+import { Hero } from '@/components/portfolio/hero'
+import { CountUp, Cursor, Magnetic, MaskText, ScrollProgress, ScrollText, SmoothScroll, Spotlight, VelocityRow } from '@/components/portfolio/fx'
+import { Eyebrow, Experience, MobileApps, Projects, TagSphere } from '@/components/portfolio/sections'
+import { profile, projects, skills, sphereItems, stackMarquee } from '@/lib/data'
 
-import { useState, useEffect } from 'react'
-import { Mail, Phone, MapPin, Github, Linkedin, Code, Database, Smartphone, Server, Award, Calendar, ExternalLink, Globe, Star, Sparkles } from 'lucide-react'
-
-export default function Portfolio() {
-  const [activeSection, setActiveSection] = useState('home')
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsVisible(true)
-    
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'experience', 'education', 'contact']
-      const scrollPosition = window.scrollY + 100
-
-      for (const section of sections) {
-        const element = document.getElementById(section)
-        if (element) {
-          const offsetTop = element.offsetTop
-          const offsetHeight = element.offsetHeight
-          
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(section)
-            break
-          }
-        }
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
-  const languages = [
-    { name: 'Arabe', level: 'Maternelle', percentage: 100, color: 'from-emerald-400 to-emerald-600', flag: '🇲🇦' },
-    { name: 'Français', level: 'Courant', percentage: 90, color: 'from-blue-400 to-blue-600', flag: '🇫🇷' },
-    { name: 'Anglais', level: 'Technique', percentage: 75, color: 'from-purple-400 to-purple-600', flag: '🇺🇸' }
-  ]
-
-  const skills = [
-    {
-      category: 'Frontend',
-      icon: <Code className="w-8 h-8" />,
-      color: 'from-blue-500 to-cyan-500',
-      items: ['HTML5 & CSS3', 'Tailwind CSS', 'ReactJS', 'JavaScript ES6+'],
-      delay: 'delay-100'
-    },
-    {
-      category: 'Backend',
-      icon: <Server className="w-8 h-8" />,
-      color: 'from-green-500 to-emerald-500',
-      items: ['Node.js', 'PHP', 'Laravel', 'Express.js'],
-      delay: 'delay-200'
-    },
-    {
-      category: 'Mobile',
-      icon: <Smartphone className="w-8 h-8" />,
-      color: 'from-purple-500 to-pink-500',
-      items: ['React Native', 'Cross-platform', 'Mobile UI/UX', 'App Store Deploy'],
-      delay: 'delay-300'
-    },
-    {
-      category: 'Base de Données',
-      icon: <Database className="w-8 h-8" />,
-      color: 'from-orange-500 to-red-500',
-      items: ['MongoDB', 'MySQL', 'SQL Relations', 'NoSQL'],
-      delay: 'delay-400'
-    }
-  ]
-
+export default function Page() {
   return (
-    <div className="min-h-screen bg-gray-50 overflow-x-hidden">
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-lg z-50 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Yassine
-            </div>
-            
-            <div className="hidden md:flex space-x-8">
-              {[
-                { id: 'home', label: 'Accueil' },
-                { id: 'about', label: 'À Propos' },
-                { id: 'skills', label: 'Compétences' },
-                { id: 'experience', label: 'Expérience' },
-                { id: 'education', label: 'Formation' },
-                { id: 'contact', label: 'Contact' }
-              ].map((item) => (
-                <button
-                  key={item.id}
-                  className={`relative px-3 py-2 text-sm font-medium transition-all duration-300 hover:text-blue-600 ${
-                    activeSection === item.id ? 'text-blue-600' : 'text-gray-700'
-                  }`}
-                  onClick={() => scrollToSection(item.id)}
-                >
-                  {item.label}
-                  {activeSection === item.id && (
-                    <div className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-blue-600 to-purple-600 animate-pulse"></div>
-                  )}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </nav>
+    <div id="top" className="relative overflow-x-clip">
+      <SmoothScroll />
+      <Preloader />
+      <Cursor />
+      <ScrollProgress />
+      <Nav />
 
-      {/* Hero Section */}
-      <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600"></div>
-        <div className="absolute inset-0 bg-black/20"></div>
-        
-        {/* Animated background elements */}
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-20 w-72 h-72 bg-white/10 rounded-full blur-xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-white/5 rounded-full blur-2xl animate-bounce"></div>
-          <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-white/10 rounded-full blur-xl animate-ping"></div>
+      <main>
+        <Hero />
+
+        {/* ───────────── VELOCITY MARQUEE ───────────── */}
+        <div className="relative z-10 -mt-px space-y-2 border-y border-white/[0.06] bg-ink-950 py-8">
+          <VelocityRow baseVelocity={-1.6}>
+            {stackMarquee.map((s) => (
+              <span key={s} className="flex items-center gap-8 pr-8 font-sans text-5xl font-semibold tracking-tight text-ink-100 sm:text-7xl">
+                {s}
+                <span className="text-3xl text-lime sm:text-5xl">✦</span>
+              </span>
+            ))}
+          </VelocityRow>
+          <VelocityRow baseVelocity={1.6}>
+            {['Full-Stack', 'Mobile', 'APIs', 'E-commerce', 'Vitrines', 'Back-office', 'Intégrations'].map((s) => (
+              <span key={s} className="flex items-center gap-8 pr-8 font-serif text-5xl italic text-outline sm:text-7xl">
+                {s}
+                <span className="not-italic text-ink-600">/</span>
+              </span>
+            ))}
+          </VelocityRow>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className={`text-white transform transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-              <h1 className="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
-                Bonjour, je suis{' '}
-                <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent animate-pulse">
-                  Yassine
-                </span>
-              </h1>
-              <h2 className="text-2xl lg:text-3xl mb-6 text-gray-200">
-                Développeur Full-Stack
-              </h2>
-              <p className="text-lg lg:text-xl mb-8 text-gray-300 leading-relaxed">
-                Passionné par le développement web et mobile, je crée des solutions innovantes 
-                avec les technologies modernes comme React, Node.js et React Native.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button 
-                  className="px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-semibold rounded-full hover:scale-105 transform transition-all duration-300 shadow-lg hover:shadow-xl"
-                  onClick={() => scrollToSection('contact')}
-                >
-                  Me Contacter
-                </button>
-                <button 
-                  className="px-8 py-4 border-2 border-white text-white font-semibold rounded-full hover:bg-white hover:text-gray-900 transform transition-all duration-300"
-                  onClick={() => scrollToSection('about')}
-                >
-                  En Savoir Plus
-                </button>
-              </div>
-            </div>
-            
-            <div className={`text-center transform transition-all duration-1000 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
-              <div className="relative">
-                <div className="w-80 h-80 mx-auto relative">
-                  <img 
-                    src="/placeholder.svg?height=320&width=320&text=Professional+Developer"
-                    alt="Yassine El-Khadraoui"
-                    className="w-full h-full object-cover rounded-full shadow-2xl"
-                  />
-                  <div className="absolute inset-0 rounded-full border-4 border-yellow-400 animate-spin-slow"></div>
-                  <div className="absolute -top-4 -right-4 w-8 h-8 bg-yellow-400 rounded-full animate-bounce"></div>
-                  <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-orange-500 rounded-full animate-pulse"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+        {/* ───────────── ABOUT ───────────── */}
+        <section id="about" className="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-40">
+          <Eyebrow index="01" label="À propos" />
+          <ScrollText
+            className="mt-10 text-balance font-sans text-[2rem] font-medium leading-[1.15] tracking-tight text-ink-100 sm:text-5xl lg:text-[3.6rem]"
+            text="Développeur full-stack basé à Fès, je transforme des idées en *produits* qui tournent vraiment : des APIs solides, des apps *React Native* fluides et des sites *Next.js* rapides — du schéma de base de données jusqu’au dernier pixel."
+          />
 
-      {/* About Section */}
-      <section id="about" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              À Propos de Moi
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-          </div>
-          
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Calendar className="w-6 h-6 text-blue-600 mr-3" />
-                  Informations Personnelles
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-blue-600 rounded-full"></div>
-                    <span><strong>Âge:</strong> 24 ans</span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <div className="w-2 h-2 bg-purple-600 rounded-full"></div>
-                    <span><strong>Ville:</strong> Fès, Maroc</span>
-                  </div>
-                </div>
-              </div>
+          <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07] lg:grid-cols-4">
+            {[
+              { n: 3, s: '+', l: 'années en entreprise' },
+              { n: 3, s: '', l: 'entreprises' },
+              { n: projects.length, s: '', l: 'sites en production' },
+              { n: 2, s: '', l: 'plateformes mobiles — iOS & Android' },
+            ].map((st) => (
+              <Spotlight key={st.l} className="bg-ink-950 p-6 sm:p-8">
+                <dt className="relative font-serif text-6xl leading-none text-ink-100 sm:text-7xl">
+                  <CountUp to={st.n} suffix={st.s} />
+                </dt>
+                <dd className="relative mt-3 text-sm text-ink-400">{st.l}</dd>
+              </Spotlight>
+            ))}
+          </dl>
+        </section>
 
-              {/* Languages Party Section */}
-              <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                  <Globe className="w-6 h-6 text-purple-600 mr-3" />
-                  Langues
-                  <Sparkles className="w-5 h-5 text-yellow-500 ml-2 animate-pulse" />
-                </h3>
-                <div className="space-y-6">
-                  {languages.map((lang, index) => (
-                    <div key={lang.name} className="group">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center space-x-3">
-                          <span className="text-2xl animate-bounce" style={{ animationDelay: `${index * 0.2}s` }}>
-                            {lang.flag}
-                          </span>
-                          <span className="font-semibold text-gray-800">{lang.name}</span>
-                          <span className="text-sm text-gray-600">({lang.level})</span>
-                        </div>
-                        <div className="flex space-x-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star 
-                              key={i} 
-                              className={`w-4 h-4 transition-all duration-300 delay-${i * 100} ${
-                                i < Math.floor(lang.percentage / 20) 
-                                  ? 'text-yellow-400 fill-current animate-pulse' 
-                                  : 'text-gray-300'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-                        <div 
-                          className={`h-full bg-gradient-to-r ${lang.color} rounded-full transition-all duration-1000 ease-out transform origin-left animate-pulse`}
-                          style={{ width: `${lang.percentage}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            
-            <div className="space-y-8">
+        <Experience />
+        <Projects />
+        <MobileApps />
+
+        {/* ───────────── STACK ───────────── */}
+        <section id="competences" className="relative border-t border-white/[0.06] bg-ink-900/30">
+          <div className="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-40">
+            <div className="grid items-center gap-16 lg:grid-cols-2">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Qualités Professionnelles</h3>
-                <p className="text-gray-600 mb-8 leading-relaxed">
-                  Développeur full-stack passionné avec une solide expérience dans la création 
-                  d'applications web et mobiles. Je me spécialise dans les technologies modernes 
-                  et j'aime relever de nouveaux défis techniques.
+                <Eyebrow index="05" label="Stack" />
+                <h2 className="mt-6 font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl">
+                  <MaskText>Du back-end</MaskText> <MaskText delay={0.06}>à l’écran,</MaskText>{' '}
+                  <MaskText delay={0.12} className="italic text-lime">
+                    la même main.
+                  </MaskText>
+                </h2>
+                <p className="mt-6 max-w-md text-ink-400">
+                  Je passe d’un contrôleur Laravel à un écran React Native dans la même journée. Survole la sphère pour la faire tourner.
                 </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                  {[
-                    { title: "L'Esprit d'équipe", color: "from-blue-500 to-cyan-500", delay: "delay-100" },
-                    { title: "L'Adaptation", color: "from-green-500 to-emerald-500", delay: "delay-200" },
-                    { title: "Créativité", color: "from-purple-500 to-pink-500", delay: "delay-300" }
-                  ].map((quality, index) => (
-                    <div key={quality.title} className={`text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 ${quality.delay}`}>
-                      <div className={`w-16 h-16 bg-gradient-to-r ${quality.color} rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse`}>
-                        <span className="text-white font-bold text-xl">{index + 1}</span>
-                      </div>
-                      <h5 className="font-semibold text-gray-800">{quality.title}</h5>
-                    </div>
-                  ))}
-                </div>
               </div>
+              <TagSphere items={sphereItems} highlight={['React Native', 'Laravel', 'Next.js', 'React', 'Node.js', 'PHP']} />
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Compétences Techniques
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {skills.map((skill, index) => (
-              <div key={skill.category} className={`group transform transition-all duration-500 hover:-translate-y-4 ${skill.delay}`}>
-                <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-8 h-full">
-                  <div className={`w-16 h-16 bg-gradient-to-r ${skill.color} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <div className="text-white">
-                      {skill.icon}
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-4">{skill.category}</h3>
-                  <ul className="space-y-2">
-                    {skill.items.map((item, itemIndex) => (
-                      <li key={item} className={`text-gray-600 flex items-center transition-all duration-300 delay-${itemIndex * 100}`}>
-                        <div className="w-2 h-2 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full mr-3 animate-pulse"></div>
-                        {item}
+            <div className="mt-20 grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-5">
+              {skills.map((s, i) => (
+                <Spotlight key={s.group} className="bg-ink-950 p-6">
+                  <div className="relative font-mono text-[11px] text-lime">0{i + 1}</div>
+                  <h3 className="relative mt-3 font-serif text-2xl">{s.group}</h3>
+                  <ul className="relative mt-5 space-y-2.5">
+                    {s.items.map((it) => (
+                      <li key={it} className="text-sm text-ink-400">
+                        {it}
                       </li>
                     ))}
                   </ul>
+                </Spotlight>
+              ))}
+            </div>
+
+            <div className="mt-20 grid gap-12 md:grid-cols-3">
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">Formation</h3>
+                <div className="mt-6 space-y-6">
+                  <div>
+                    <div className="text-ink-100">Technicien Spécialisé — Développement Digital, option Web Full-Stack</div>
+                    <div className="mt-1 text-sm text-ink-400">ISTA Route Imouzzer, Fès · 2021 — 2023</div>
+                  </div>
+                  <div>
+                    <div className="text-ink-100">Baccalauréat Sciences de la Vie et de la Terre</div>
+                    <div className="mt-1 text-sm text-ink-400">Lycée Collégial Nassim · 2021</div>
+                  </div>
                 </div>
               </div>
-            ))}
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">Certifications</h3>
+                <div className="mt-6 space-y-6">
+                  <div>
+                    <div className="text-ink-100">PCAP — Programming Essentials in Python</div>
+                    <div className="mt-1 text-sm text-ink-400">Nov. 2022</div>
+                  </div>
+                  <div>
+                    <div className="text-ink-100">Microsoft Excel Office 2016</div>
+                    <div className="mt-1 text-sm text-ink-400">Juin 2022</div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-ink-400">Langues</h3>
+                <ul className="mt-6 space-y-4">
+                  {(
+                    [
+                      ['Arabe', 'Langue maternelle', 5],
+                      ['Français', 'Courant', 4],
+                      ['Anglais', 'Technique', 3],
+                    ] as const
+                  ).map(([l, lvl, n]) => (
+                    <li key={l} className="flex items-center justify-between gap-4">
+                      <div>
+                        <div className="text-ink-100">{l}</div>
+                        <div className="text-sm text-ink-400">{lvl}</div>
+                      </div>
+                      <div className="flex gap-1">
+                        {[0, 1, 2, 3, 4].map((k) => (
+                          <span key={k} className={`h-1.5 w-5 rounded-full ${k < n ? 'bg-lime' : 'bg-white/10'}`} />
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
-          
-          <div className="mt-16">
-            <div className="bg-white rounded-2xl shadow-lg p-8">
-              <h3 className="text-2xl font-bold text-center text-gray-900 mb-8">Technologies & Outils</h3>
-              <div className="flex flex-wrap justify-center gap-4">
-                {['MERN Stack', 'Git & GitHub', 'Architecture MVC', 'UML & MERISE'].map((tech, index) => (
-                  <span 
-                    key={tech} 
-                    className={`px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 animate-bounce`}
-                    style={{ animationDelay: `${index * 0.2}s` }}
-                  >
-                    {tech}
+        </section>
+
+        {/* ───────────── CONTACT ───────────── */}
+        <section id="contact" className="relative overflow-hidden border-t border-white/[0.06]">
+          <div className="pointer-events-none absolute -right-40 top-10 h-[560px] w-[560px] rounded-full bg-[conic-gradient(from_0deg,#c6f36b33,#8b5cf633,transparent,#c6f36b33)] blur-[100px]" />
+          <div className="relative mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-40">
+            <Eyebrow index="06" label="Contact" />
+            <h2 className="mt-8 font-sans text-[17vw] font-semibold leading-[0.85] tracking-[-0.06em] sm:text-[12vw] lg:text-[10rem]">
+              <span className="block">
+                {'Un projet ?'.split('').map((c, i) => (
+                  <span key={i} className="inline-block transition-all duration-300 hover:-translate-y-3 hover:text-lime">
+                    {c === ' ' ? ' ' : c}
                   </span>
+                ))}
+              </span>
+              <span className="block font-serif font-normal italic tracking-tight text-lime">
+                {'Parlons-en.'.split('').map((c, i) => (
+                  <span key={i} className="inline-block transition-all duration-300 hover:-translate-y-3 hover:text-ink-100">
+                    {c}
+                  </span>
+                ))}
+              </span>
+            </h2>
+
+            <div className="mt-16 grid items-center gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <Magnetic strength={0.45}>
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="group grid h-44 w-44 place-items-center rounded-full bg-lime text-center text-ink-950 transition-transform duration-500 hover:scale-105 sm:h-52 sm:w-52"
+                  >
+                    <span>
+                      <span className="block text-sm font-medium">Écrire un email</span>
+                      <ArrowUpRight className="mx-auto mt-2 h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />
+                    </span>
+                  </a>
+                </Magnetic>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="truncate border-b border-white/15 pb-3 text-lg text-ink-100 transition-colors hover:border-lime hover:text-lime sm:col-span-2 sm:text-2xl"
+                >
+                  {profile.email}
+                </a>
+                {[
+                  { icon: MessageCircle, label: 'WhatsApp', value: profile.phone, href: profile.whatsapp },
+                  { icon: Phone, label: 'Téléphone', value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, '')}` },
+                  { icon: Linkedin, label: 'LinkedIn', value: 'yassine-el-khadraoui', href: profile.linkedin },
+                  { icon: Github, label: 'GitHub', value: 'khyassine2', href: profile.github },
+                ].map(({ icon: Icon, label, value, href }) => (
+                  <Spotlight key={label} className="rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+                    <a
+                      href={href}
+                      target={href.startsWith('http') ? '_blank' : undefined}
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center justify-between p-5"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Icon className="h-5 w-5 text-ink-400 transition-colors group-hover:text-lime" />
+                        <div>
+                          <div className="text-xs text-ink-400">{label}</div>
+                          <div className="text-sm text-ink-100">{value}</div>
+                        </div>
+                      </div>
+                      <ArrowUpRight className="h-4 w-4 text-ink-600 transition-all group-hover:rotate-45 group-hover:text-lime" />
+                    </a>
+                  </Spotlight>
                 ))}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      {/* Experience Section */}
-      <section id="experience" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Expérience Professionnelle
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-          </div>
-          
-          <div className="space-y-12">
-            <div className="group">
-              <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
-                  <div>
-                    <h3 className="text-2xl font-bold text-blue-600 mb-2">Développeur Full-Stack</h3>
-                    <h4 className="text-xl text-gray-700 mb-2">Twins Groupe</h4>
-                  </div>
-                  <div className="bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-3 rounded-full font-semibold animate-pulse">
-                    Sept 2023 - Présent
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  {[
-                    "Création d'APIs avec Node.js: Développement d'APIs RESTful robustes et scalables",
-                    "Intégration d'APIs: Intégration de diverses APIs externes, incluant des services bancaires",
-                    "Développement mobile: Conception et développement d'applications mobiles avec React Native"
-                  ].map((task, index) => (
-                    <div key={index} className="flex items-start space-x-3 group-hover:translate-x-2 transition-transform duration-300" style={{ transitionDelay: `${index * 100}ms` }}>
-                      <div className="w-2 h-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mt-2 animate-pulse"></div>
-                      <p className="text-gray-700">{task}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-            
-            <div className="group">
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-8">
-                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
-                  <div>
-                    <h3 className="text-2xl font-bold text-green-600 mb-2">Stagiaire Développeur</h3>
-                    <h4 className="text-xl text-gray-700 mb-2">Maktoub Tech</h4>
-                  </div>
-                  <div className="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-6 py-3 rounded-full font-semibold animate-pulse">
-                    Fév - Mai 2023
-                  </div>
-                </div>
-                <div className="space-y-4">
-                  {[
-                    "Site de recrutement: Création d'un site web de recrutement complet avec Laravel",
-                    "Application React: Développement d'un site web avec ReactJS et Firebase",
-                    "E-commerce: Création d'un site e-commerce de liquidation avec la stack MERN"
-                  ].map((task, index) => (
-                    <div key={index} className="flex items-start space-x-3 group-hover:translate-x-2 transition-transform duration-300" style={{ transitionDelay: `${index * 100}ms` }}>
-                      <div className="w-2 h-2 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full mt-2 animate-pulse"></div>
-                      <p className="text-gray-700">{task}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+      <footer className="relative overflow-hidden border-t border-white/[0.06]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 pt-8 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span className="flex items-center gap-1.5">
+            <MapPin className="h-3.5 w-3.5" /> {profile.city} · Disponible pour de nouveaux projets
+          </span>
         </div>
-      </section>
-
-      {/* Education Section */}
-      <section id="education" className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-              Formation & Certifications
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-          </div>
-          
-          <div className="grid lg:grid-cols-2 gap-8">
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-8">
-              <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mr-4 animate-pulse">
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Formation Académique</h3>
-              </div>
-              
-              <div className="space-y-6">
-                <div className="border-l-4 border-blue-500 pl-6 hover:border-purple-500 transition-colors duration-300">
-                  <h4 className="text-xl font-bold text-blue-600 mb-2">Diplôme Technicien Spécialisé</h4>
-                  <p className="text-gray-700 mb-1">Développement Digital - Web Full Stack</p>
-                  <p className="text-gray-600 mb-1">ISTA ROUTE IMOUZZAR FES</p>
-                  <span className="text-sm text-gray-500 bg-blue-100 px-3 py-1 rounded-full">2021 - 2023</span>
-                </div>
-                
-                <div className="border-l-4 border-green-500 pl-6 hover:border-emerald-500 transition-colors duration-300">
-                  <h4 className="text-xl font-bold text-green-600 mb-2">Baccalauréat</h4>
-                  <p className="text-gray-700 mb-1">Sciences de la Vie et de la Terre</p>
-                  <p className="text-gray-600 mb-1">LYCEE COLLEGIAL NASSIM</p>
-                  <span className="text-sm text-gray-500 bg-green-100 px-3 py-1 rounded-full">2020 - 2021</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 p-8">
-              <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center mr-4 animate-pulse">
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Certifications</h3>
-              </div>
-              
-              <div className="space-y-6">
-                <div className="bg-gradient-to-r from-yellow-50 to-orange-50 p-6 rounded-xl hover:shadow-lg transition-all duration-300">
-                  <div className="flex justify-between items-start mb-3">
-                    <h4 className="text-lg font-bold text-yellow-600">PCAP: Programming Essentials in Python</h4>
-                    <span className="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold animate-bounce">Nov 2022</span>
-                  </div>
-                  <p className="text-gray-600">Certification Python avancée</p>
-                </div>
-                
-                <div className="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl hover:shadow-lg transition-all duration-300">
-                  <div className="flex justify-between items-start mb-3">
-                    <h4 className="text-lg font-bold text-blue-600">Microsoft Excel Office 2016</h4>
-                    <span className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-semibold animate-bounce">Juin 2022</span>
-                  </div>
-                  <p className="text-gray-600">Certification bureautique</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-20 left-20 w-72 h-72 bg-white/5 rounded-full blur-xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-white/5 rounded-full blur-2xl animate-bounce"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-              Contactez-Moi
-            </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-orange-500 mx-auto rounded-full"></div>
-            <p className="text-xl text-gray-300 mt-6">N'hésitez pas à me contacter pour discuter de vos projets</p>
-          </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            {[
-              { icon: <Mail className="w-8 h-8" />, title: 'Email', info: 'elkhadraouiyassine@gmail.com', color: 'from-blue-500 to-cyan-500' },
-              { icon: <Phone className="w-8 h-8" />, title: 'Téléphone', info: '+212 657057078', color: 'from-green-500 to-emerald-500' },
-              { icon: <MapPin className="w-8 h-8" />, title: 'Localisation', info: 'Fès, Maroc', color: 'from-purple-500 to-pink-500' }
-            ].map((contact, index) => (
-              <div key={contact.title} className="text-center group">
-                <div className={`w-20 h-20 bg-gradient-to-r ${contact.color} rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300 animate-pulse`}>
-                  {contact.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-2">{contact.title}</h3>
-                <p className="text-gray-300">{contact.info}</p>
-              </div>
-            ))}
-          </div>
-          
-          <div className="text-center">
-            <h3 className="text-2xl font-bold mb-8">Suivez-moi</h3>
-            <div className="flex justify-center space-x-6">
-              <a 
-                href="https://linkedin.com/in/yassine-el-khadraoui-157541257" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center hover:scale-110 transform transition-all duration-300 shadow-lg hover:shadow-xl animate-bounce"
-              >
-                <Linkedin className="w-8 h-8" />
-              </a>
-              <a 
-                href="https://github.com/khyassine2/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="w-16 h-16 bg-gradient-to-r from-gray-700 to-gray-800 rounded-full flex items-center justify-center hover:scale-110 transform transition-all duration-300 shadow-lg hover:shadow-xl animate-bounce"
-                style={{ animationDelay: '0.2s' }}
-              >
-                <Github className="w-8 h-8" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <p className="text-gray-400">
-              © 2024 Yassine El-Khadraoui. Tous droits réservés. 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400"> Développé avec React & Tailwind CSS</span>
-            </p>
-          </div>
+        <div
+          aria-hidden
+          className="text-outline -mb-[0.22em] mt-6 select-none whitespace-nowrap text-center font-sans text-[15.5vw] font-semibold leading-none tracking-[-0.06em]"
+        >
+          KHADRAOUI
         </div>
       </footer>
     </div>

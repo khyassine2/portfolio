@@ -9,3 +9,9 @@ node_modules/
 
 # Ignore build directory
 build/
+/.next-check/
+
+# Next.js build output & generated files
+/.next/
+*.tsbuildinfo
+next-env.d.ts
