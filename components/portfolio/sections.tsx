@@ -1,10 +1,11 @@
 'use client'
 
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import { ArrowUpRight, Images, Lock } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { experiences, projects, type Project } from '@/lib/data'
 import { MaskText, Spotlight, Tilt } from './fx'
+import { ProjectGallery } from './project-gallery'
 import { ProjectPreview } from './project-preview'
 
 export function Chip({ children }: { children: React.ReactNode }) {
@@ -108,16 +109,12 @@ export function Experience() {
 
 /* ═════════════ PROJECTS — pinned horizontal rail (desktop) ═════════════ */
 function ProjectCard({ p, i, wide = false }: { p: Project; i: number; wide?: boolean }) {
-  return (
-    <Tilt className={`rounded-3xl ${wide ? 'w-[min(36rem,44vw)] shrink-0' : ''}`} max={8}>
-      <a
-        href={p.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cursor="Visiter"
-        className="group block rounded-3xl border border-white/[0.08] bg-ink-900/80 p-4 sm:p-5"
-        style={{ transformStyle: 'preserve-3d' }}
-      >
+  const [galleryOpen, setGalleryOpen] = useState(false)
+  const hasGallery = Boolean(p.gallery?.length)
+  const cardClass = 'group block w-full rounded-3xl border border-white/[0.08] bg-ink-900/80 p-4 text-left sm:p-5'
+  const cardStyle = { transformStyle: 'preserve-3d' } as const
+  const body = (
+    <>
         <div style={{ transform: 'translateZ(40px)' }}>
           <ProjectPreview project={p} />
         </div>
@@ -131,8 +128,10 @@ function ProjectCard({ p, i, wide = false }: { p: Project; i: number; wide?: boo
               {p.kind} {p.place && <>· {p.place}</>}
             </div>
           </div>
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 transition-all duration-500 group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-ink-950">
-            <ArrowUpRight className="h-4 w-4" />
+          <span
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/10 transition-all duration-500 group-hover:border-lime group-hover:bg-lime group-hover:text-ink-950 ${hasGallery ? '' : 'group-hover:rotate-45'}`}
+          >
+            {hasGallery ? <Images className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
           </span>
         </div>
         <p className="mt-4 px-1 text-[14px] leading-relaxed text-ink-400" style={{ transform: 'translateZ(15px)' }}>
@@ -143,7 +142,21 @@ function ProjectCard({ p, i, wide = false }: { p: Project; i: number; wide?: boo
             <Chip key={f}>{f}</Chip>
           ))}
         </div>
-      </a>
+    </>
+  )
+
+  return (
+    <Tilt className={`rounded-3xl ${wide ? 'w-[min(36rem,44vw)] shrink-0' : ''}`} max={8}>
+      {hasGallery ? (
+        <button type="button" onClick={() => setGalleryOpen(true)} data-cursor="Voir" className={cardClass} style={cardStyle}>
+          {body}
+        </button>
+      ) : (
+        <a href={p.url} target="_blank" rel="noopener noreferrer" data-cursor="Visiter" className={cardClass} style={cardStyle}>
+          {body}
+        </a>
+      )}
+      {galleryOpen && <ProjectGallery project={p} onClose={() => setGalleryOpen(false)} />}
     </Tilt>
   )
 }

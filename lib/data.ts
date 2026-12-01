@@ -73,6 +73,8 @@ export type Project = {
   theme: { bg: string; fg: string; accent: string; font: 'serif' | 'sans' | 'mono' }
   // real screenshot (under /public); replaces the generated preview when set
   image?: string
+  // screenshots shown in a viewer on click, instead of opening `url`
+  gallery?: { src: string; caption: string }[]
   featured?: boolean
 }
 
@@ -88,6 +90,18 @@ export const projects: Project[] = [
     repo: 'khyassine2/restaurant.back',
     theme: { bg: '#18202b', fg: '#f4f6f8', accent: '#14a38b', font: 'sans' },
     image: '/projects/restaurant/23-dashboard-pos.jpg',
+    gallery: [
+      { src: '/projects/restaurant/01-landing.jpg', caption: 'Landing de la plateforme' },
+      { src: '/projects/restaurant/10-site-home.jpg', caption: 'Site public d’un restaurant' },
+      { src: '/projects/restaurant/11-site-menu.jpg', caption: 'Menu digital et commande en ligne' },
+      { src: '/projects/restaurant/13-site-menu-ar.jpg', caption: 'Menu en arabe (RTL)' },
+      { src: '/projects/restaurant/31-mobile-menu.jpg', caption: 'Menu sur mobile' },
+      { src: '/projects/restaurant/20-dashboard.jpg', caption: 'Tableau de bord du restaurateur' },
+      { src: '/projects/restaurant/22-dashboard-orders.jpg', caption: 'Suivi des commandes en temps réel' },
+      { src: '/projects/restaurant/23-dashboard-pos.jpg', caption: 'Prise de commande (caisse)' },
+      { src: '/projects/restaurant/21-dashboard-menu.jpg', caption: 'Gestion du menu' },
+      { src: '/projects/restaurant/25-dashboard-qr.jpg', caption: 'QR codes de table' },
+    ],
     featured: true,
   },
   {
