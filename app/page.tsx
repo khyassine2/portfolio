@@ -51,7 +51,7 @@ export default function Page() {
               { n: 3, s: '+', l: 'années en entreprise' },
               { n: 3, s: '', l: 'entreprises' },
               { n: projects.length, s: '', l: 'sites en production' },
-              { n: 2, s: '', l: 'plateformes mobiles — iOS & Android' },
+              { n: 10, s: '+', l: 'apps mobiles — iOS & Android' },
             ].map((st) => (
               <Spotlight key={st.l} className="bg-ink-950 p-6 sm:p-8">
                 <dt className="relative font-serif text-6xl leading-none text-ink-100 sm:text-7xl">

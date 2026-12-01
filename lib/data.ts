@@ -28,7 +28,7 @@ export const experiences: Experience[] = [
     summary:
       "Conception et livraison de produits web et mobiles pour les clients de l'agence, du back-end à l'application en production.",
     points: [
-      'Développement d’applications mobiles iOS & Android avec React Native',
+      '4 applications mobiles iOS & Android livrées avec React Native (projets clients sous NDA)',
       'Back-ends, APIs REST et panneaux d’administration avec Laravel / PHP',
       'Sites et plateformes web performants avec Next.js et React',
     ],
@@ -43,7 +43,7 @@ export const experiences: Experience[] = [
     points: [
       'Création d’APIs RESTful robustes et scalables avec Node.js',
       'Intégration d’APIs externes, incluant des services bancaires',
-      'Conception et développement d’applications mobiles React Native',
+      'Conception et développement de plus de 6 applications mobiles React Native (sous NDA)',
     ],
     stack: ['Node.js', 'Express', 'React Native', 'REST APIs'],
   },

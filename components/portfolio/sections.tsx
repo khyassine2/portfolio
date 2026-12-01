@@ -4,7 +4,7 @@ import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion
 import { ArrowUpRight, Images, Lock } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { experiences, projects, type Project } from '@/lib/data'
-import { MaskText, Spotlight, Tilt } from './fx'
+import { CountUp, MaskText, Spotlight, Tilt } from './fx'
 import { ProjectGallery } from './project-gallery'
 import { ProjectPreview } from './project-preview'
 
@@ -299,11 +299,13 @@ export function MobileApps() {
   const my = useTransform(p, [0, 1], [80, -20])
   const mrx = useTransform(p, [0, 1], [35, 0])
 
-  const apps = [
-    { label: 'Projet mobile 01', company: 'Twins Groupe', tags: ['React Native', 'Intégrations bancaires'], tone: 'linear-gradient(160deg,#27523b,#0c1a13)' },
-    { label: 'Projet mobile 02', company: 'Twins Groupe', tags: ['React Native', 'API Node.js'], tone: 'linear-gradient(160deg,#3a2f63,#110e1c)' },
-    { label: 'Projet mobile 03', company: 'Altek Agency', tags: ['React Native', 'API Laravel'], tone: 'linear-gradient(160deg,#5a3d1f,#1a120b)' },
+  // client apps under NDA: only counts and stack are public
+  const tones = ['linear-gradient(160deg,#27523b,#0c1a13)', 'linear-gradient(160deg,#3a2f63,#110e1c)', 'linear-gradient(160deg,#5a3d1f,#1a120b)']
+  const companies = [
+    { company: 'Twins Groupe', count: 6, suffix: '+', period: '2023 — 2026', tags: ['React Native', 'API Node.js', 'Intégrations bancaires'] },
+    { company: 'Altek Agency', count: 4, suffix: '', period: '2026 — aujourd’hui', tags: ['React Native', 'API Laravel', 'iOS & Android'] },
   ]
+  const total = companies.reduce((n, c) => n + c.count, 0)
 
   return (
     <section id="mobile" className="relative overflow-hidden border-t border-white/[0.06] py-28 sm:py-40">
@@ -320,17 +322,17 @@ export function MobileApps() {
             </MaskText>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-ink-400">
-            Plusieurs applications React Native pour iOS et Android, livrées chez Twins Groupe et Altek Agency. Projets clients
-            confidentiels : pas de captures ni de code publics — mais j’en parle volontiers en entretien.
+            Plus de {total} applications React Native pour iOS et Android : 6+ chez Twins Groupe et 4 chez Altek Agency. Projets
+            clients confidentiels : pas de captures ni de code publics — mais j’en parle volontiers en entretien.
           </p>
         </div>
 
         <div ref={ref} className="mx-auto mt-20 grid max-w-4xl grid-cols-3 items-center gap-3 sm:gap-10" style={{ perspective: 1600 }}>
           <motion.div style={{ x: lx, rotateY: lr, rotateZ: lz, transformStyle: 'preserve-3d' }} className="z-0">
-            <Phone tone={apps[0].tone} />
+            <Phone tone={tones[0]} />
           </motion.div>
           <motion.div style={{ y: my, rotateX: mrx }} className="z-10">
-            <Phone tone={apps[1].tone}>
+            <Phone tone={tones[1]}>
               <div className="absolute inset-0 grid place-items-center">
                 <div className="flex items-center gap-2 rounded-full border border-white/20 bg-ink-950/80 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.18em] text-ink-100 backdrop-blur sm:text-[10px]">
                   <Lock className="h-3 w-3 text-lime" /> Confidentiel
@@ -339,27 +341,35 @@ export function MobileApps() {
             </Phone>
           </motion.div>
           <motion.div style={{ x: rx, rotateY: rr, rotateZ: rz, transformStyle: 'preserve-3d' }} className="z-0">
-            <Phone tone={apps[2].tone} />
+            <Phone tone={tones[2]} />
           </motion.div>
         </div>
 
-        <div className="mt-16 grid gap-3 sm:grid-cols-3">
-          {apps.map((a, i) => (
+        <div className="mx-auto mt-16 grid max-w-4xl gap-3 sm:grid-cols-2">
+          {companies.map((c, i) => (
             <motion.div
-              key={a.label}
+              key={c.company}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
-              <Spotlight className="h-full rounded-2xl border border-white/[0.07] bg-ink-900/60 p-5">
-                <div className="relative flex items-center justify-between">
-                  <span className="text-sm text-ink-100">{a.label}</span>
-                  <Lock className="h-3.5 w-3.5 text-ink-400" />
+              <Spotlight className="h-full rounded-2xl border border-white/[0.07] bg-ink-900/60 p-6">
+                <div className="relative flex items-start justify-between gap-4">
+                  <div>
+                    <div className="font-serif text-6xl leading-none text-ink-100">
+                      <CountUp to={c.count} suffix={c.suffix} />
+                    </div>
+                    <div className="mt-2 text-sm text-ink-100">apps mobiles livrées</div>
+                  </div>
+                  <span className="flex items-center gap-1.5 rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-ink-400">
+                    <Lock className="h-3 w-3 text-lime" /> NDA
+                  </span>
                 </div>
-                <div className="relative mt-1 text-xs text-ink-400">{a.company}</div>
+                <div className="relative mt-5 text-ink-100">{c.company}</div>
+                <div className="relative text-xs text-ink-400">{c.period}</div>
                 <div className="relative mt-4 flex flex-wrap gap-1.5">
-                  {a.tags.map((t) => (
+                  {c.tags.map((t) => (
                     <Chip key={t}>{t}</Chip>
                   ))}
                 </div>
