@@ -5,7 +5,8 @@ const fontClass = { serif: 'font-serif', sans: 'font-sans font-semibold tracking
 /** A stylised, code-drawn "screenshot" of the site, tinted with the project's own palette. */
 export function ProjectPreview({ project, large = false }: { project: Project; large?: boolean }) {
   const { bg, fg, accent, font } = project.theme
-  const host = project.url.replace('https://', '')
+  // projects opening a screenshot gallery have no site to visit: show their name instead
+  const host = project.gallery?.length ? project.name : project.url.replace('https://', '')
 
   return (
     <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-850 shadow-2xl shadow-black/40">
