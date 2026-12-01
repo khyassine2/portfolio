@@ -302,7 +302,7 @@ export function MobileApps() {
   // client apps under NDA: only counts and stack are public
   const tones = ['linear-gradient(160deg,#27523b,#0c1a13)', 'linear-gradient(160deg,#3a2f63,#110e1c)', 'linear-gradient(160deg,#5a3d1f,#1a120b)']
   const companies = [
-    { company: 'Twins Groupe', count: 6, suffix: '+', period: '2023 — 2026', tags: ['React Native', 'API Node.js', 'Intégrations bancaires'] },
+    { company: 'Twins Groupe', count: 6, suffix: '+', period: '2023 — 2026', tags: ['React Native', 'API Node.js', 'iOS & Android'] },
     { company: 'Altek Agency', count: 4, suffix: '', period: '2026 — aujourd’hui', tags: ['React Native', 'API Laravel', 'iOS & Android'] },
   ]
   const total = companies.reduce((n, c) => n + c.count, 0)
@@ -316,7 +316,7 @@ export function MobileApps() {
             <Eyebrow index="04" label="Apps mobiles" />
           </div>
           <h2 className="mt-6 font-serif text-5xl leading-[0.95] tracking-tight sm:text-7xl">
-            <MaskText>En production,</MaskText>{' '}
+            <MaskText>Livrées,</MaskText>{' '}
             <MaskText delay={0.08} className="italic text-ink-400">
               sous NDA.
             </MaskText>
